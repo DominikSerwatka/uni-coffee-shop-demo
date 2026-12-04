@@ -1,0 +1,17 @@
+# Zależności
+node_modules
+
+# Build
+dist
+dist-ssr
+
+# Zmienne środowiskowe
+.env
+.env.local
+.env.*.local
+
+# System i edytor
+.DS_Store
+*.log
+.vscode/*
+!.vscode/extensions.json
