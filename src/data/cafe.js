@@ -63,6 +63,33 @@ export const featuredItems = [
   },
 ];
 
+export const voteCoffees = [
+  {
+    id: 'espresso',
+    name: 'Espresso',
+    emoji: '☕',
+    description: 'Krótka, intensywna dawka energii przed porannym wykładem.',
+  },
+  {
+    id: 'latte',
+    name: 'Caffè Latte',
+    emoji: '🥛',
+    description: 'Delikatna, kremowa kawa mleczna na długie siedzenie nad notatkami.',
+  },
+  {
+    id: 'cappuccino',
+    name: 'Cappuccino',
+    emoji: '🫧',
+    description: 'Klasyczna równowaga espresso i puszystej mlecznej pianki.',
+  },
+  {
+    id: 'flat-white',
+    name: 'Flat White',
+    emoji: '✨',
+    description: 'Podwójne espresso z aksamitnym mikropienionym mlekiem.',
+  },
+];
+
 export const openingHours = [
   {
     id: 'weekdays',

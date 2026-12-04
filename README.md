@@ -45,4 +45,19 @@ Wszystkie dane kawiarni (nazwa, slogan, kontakt, godziny otwarcia, polecane pozy
    - **Output Directory:** `dist`
 4. Kliknij **Deploy**.
 
-Plik `vercel.json` zawiera regułę rewrite dla SPA, dzięki czemu odświeżenie podstrony `/menu` nie zwraca błędu 404.
+Plik `vercel.json` zawiera regułę rewrite dla SPA z wyłączeniem `/api/*`, dzięki czemu odświeżenie podstrony `/menu` nie zwraca błędu 404, a endpoint `/api/votes` trafia do Vercel Function.
+
+## Głosowanie i baza danych
+
+Sekcja „Głosuj na kawę dnia” korzysta z Vercel Function w `api/votes.js` oraz bazy Upstash Redis (klucz hash `votes`).
+
+Lokalnie polecenie `npm run dev` uruchamia wyłącznie frontend (Vite) i **nie** serwuje katalogu `api/`. Aby testować pełną aplikację wraz z API lokalnie, użyj Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel link
+vercel env pull .env.local
+vercel dev
+```
+
+Bez podłączonej bazy endpoint `/api/votes` zwraca status `503`, a frontend wyświetla czytelny komunikat o braku połączenia z bazą danych.

@@ -182,3 +182,46 @@ git push
 5. Porównaj oba adresy:
    - na **Preview** u góry strony wyświetla się wyraźny pomarańczowy pasek `WERSJA TESTOWA`,
    - na **Production** paska nie ma.
+
+---
+
+## 6. Głosowanie na kawę dnia + Upstash Redis (Vercel Functions i Storage)
+
+> **Przed zajęciami:** wyzeruj stare wyniki w konsoli Upstash (zakładka **CLI**):
+>
+> ```redis
+> DEL votes
+> ```
+
+### Przebieg pokazu krok po kroku
+
+1. **Pierwsze wdrożenie bez bazy danych:**
+   - Wypchnij gałąź `feature/coffee-vote` (lub zmerguj do `main`) zanim podłączysz bazę.
+   - Otwórz stronę i przewiń do sekcji **„Głosuj na kawę dnia”** (`#glosowanie`) — wyświetla się estetyczny komunikat: _„Głosowanie chwilowo niedostępne – baza danych nie jest jeszcze podłączona”_.
+   - Otwórz w przeglądarce `/api/votes` — pokaż odpowiedź JSON `{"error":"Baza danych nie jest podłączona"}` ze statusem HTTP **503**.
+2. **Podłączenie bazy przez Vercel Storage:**
+   - W panelu Vercela wejdź w **Storage** → wybierz istniejącą bazę **Upstash Redis** → kliknij **Connect Project**.
+   - Wybierz ten projekt i zaznacz środowiska **Production** oraz **Preview**, a następnie zatwierdź.
+3. **Automatyczne zmienne środowiskowe:**
+   - Wejdź w **Project → Settings → Environment Variables** i pokaż sali, że zmienne dostępowe (np. `KV_REST_API_URL` i `KV_REST_API_TOKEN` lub `UPSTASH_REDIS_REST_URL` i `UPSTASH_REDIS_REST_TOKEN`) pojawiły się automatycznie — bez ręcznego kopiowania sekretów i bez prefiksu `VITE_` (zostają wyłącznie po stronie serwera).
+4. **Redeploy:**
+   - Wejdź w **Deployments** → przy ostatnim wdrożeniu kliknij **⋯ → Redeploy**.
+   - Po zakończeniu wdrożenia odśwież stronę — sekcja głosowania automatycznie zaczyna działać, a `/api/votes` zwraca JSON z zerami.
+5. **Głosowanie na żywo z sali:**
+   - Wyświetl kod QR do strony, poproś salę o oddanie głosu z telefonów i zostaw rzutnik na sekcji `#glosowanie`.
+   - Wyniki i paski procentowe odświeżają się automatycznie co **5 sekund**, a po głosowaniu przycisk blokuje się (`localStorage`) z etykietą **„Twój głos”**.
+6. **Podgląd danych w Upstash:**
+   - Otwórz konsolę **Upstash → Data Browser** i pokaż klucz hash **`votes`** z aktualnymi licznikami głosów.
+7. **Podgląd logów serverless na Vercelu:**
+   - Otwórz w panelu Vercela zakładkę **Logs** (lub **Observability → Logs**) i pokaż na żywo wywołania `POST /api/votes` wraz z wpisami `[api/votes] Oddano głos na kawę: ...`.
+
+### Alternatywa ręczna (bez Vercel Storage)
+
+Jeśli nie łączysz bazy przez zakładkę Storage:
+
+1. Na [upstash.com](https://upstash.com) skopiuj **REST URL** i **REST Token** swojej bazy Redis.
+2. W panelu Vercela wejdź w **Settings → Environment Variables** i dodaj ręcznie:
+   - `UPSTASH_REDIS_REST_URL` (lub `KV_REST_API_URL`)
+   - `UPSTASH_REDIS_REST_TOKEN` (lub `KV_REST_API_TOKEN`)
+     dla środowisk **Production** i **Preview**.
+3. Zrób **Redeploy** w zakładce **Deployments**.
