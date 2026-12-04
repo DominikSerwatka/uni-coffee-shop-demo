@@ -8,7 +8,7 @@ export const cafeInfo = {
   email: 'kontakt@podindeksem.example',
   year: 2026,
   footerNote: 'Projekt demonstracyjny na zajęcia',
-  hoursNote: 'Dla studentów z ważną legitymacją 10% zniżki na całe menu.',
+  hoursNote: 'Dla studentów z ważną legitymacją 100% zniżki na całe menu — wszystko za darmo!',
 };
 
 export const features = [
@@ -22,9 +22,9 @@ export const features = [
   {
     id: 'discount',
     icon: 'graduationCap',
-    title: 'Zniżka studencka 10%',
+    title: 'Zniżka studencka 100%',
     description:
-      'Pokaż ważną legitymację studencką lub doktorancką przy barze i zgarnij stały rabat na kawę, herbatę i ciasta.',
+      'Pokaż ważną legitymację studencką lub doktorancką przy barze i zgarnij 100% rabatu — kawa, herbata i ciasta całkowicie za darmo!',
   },
   {
     id: 'workspace',
