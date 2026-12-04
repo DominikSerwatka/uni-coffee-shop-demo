@@ -45,7 +45,7 @@ export default function MenuPage() {
           <GraduationCap className="h-5 w-5" aria-hidden="true" />
         </span>
         <p>
-          <strong className="font-semibold text-coffee-950">Zniżka studencka 10%:</strong>{' '}
+          <strong className="font-semibold text-coffee-950">Zniżka studencka 100%:</strong>{' '}
           {cafeInfo.hoursNote}
         </p>
       </div>
